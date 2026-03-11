@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 
-const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
 
 let ai;
 if (apiKey) {
@@ -9,7 +9,7 @@ if (apiKey) {
 
 export const getMovieSuggestionFromMood = async (userMood) => {
     if (!ai) {
-        throw new Error("Gemini API key is not configured. Please add VITE_GEMINI_API_KEY to your .env file.");
+        throw new Error("Gemini API key is not configured. Please add NEXT_PUBLIC_GEMINI_API_KEY to your .env file.");
     }
 
     const systemInstruction = `You are an expert movie recommender. The user will provide a string describing their mood or what kind of movie they want to watch. Your task is to recommend exactly ONE movie title that best fits their request. 
