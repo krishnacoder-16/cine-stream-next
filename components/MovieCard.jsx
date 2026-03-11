@@ -1,3 +1,4 @@
+"use client";
 import { IMAGE_BASE_URL } from "../api/tmdb";
 import useFavorites from "../hooks/useFavorites";
 

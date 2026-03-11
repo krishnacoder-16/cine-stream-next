@@ -1,3 +1,4 @@
+"use client";
 import { useFavoritesContext } from "../context/FavoritesContext";
 
 const useFavorites = () => {
