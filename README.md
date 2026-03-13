@@ -1,36 +1,233 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎬 Cine-Stream – Next.js Movie Discovery App
 
-## Getting Started
+## 📸 Project Preview
 
-First, run the development server:
+![Cine-Stream UI](./app/ui.png)
+
+---
+
+A **modern movie discovery web application** built using **Next.js 15 and the TMDB API**.
+Users can explore trending movies, search for titles, and save favorites.
+
+This project demonstrates **modern frontend architecture**, including **Server-Side Rendering (SSR)**, **Client Components**, and **AI-assisted features**.
+
+---
+
+# 🚀 Features
+
+## ✅ Level 1 – Next.js Migration
+
+* Migrated React (Vite) project to **Next.js App Router**
+* Implemented **file-based routing**
+* Clean modular component structure
+* Responsive movie browsing interface
+
+Routes example:
+
+```
+/ → Homepage
+/favorites → Saved movies
+```
+
+---
+
+## ✅ Level 2 – Server Components (SSR)
+
+* Fetches **Popular Movies from TMDB API on the server**
+* Eliminates client-side loading delay
+* Improves **SEO and performance**
+* Uses **Server + Client component architecture**
+
+Architecture:
+
+```
+Server Component
+   ↓
+Fetch TMDB API
+   ↓
+Client Component UI
+```
+
+---
+
+## 🎥 Core Features
+
+### 🔍 Movie Search
+
+* Real-time search functionality
+* Debounced API requests
+* Clean search UI
+
+### 🎬 Movie Feed
+
+* Displays trending and popular movies
+* Infinite scroll for seamless browsing
+* Responsive grid layout
+
+### ❤️ Favorites System
+
+* Save favorite movies
+* Persistent storage using **localStorage**
+* Global state management using **React Context**
+
+### 🤖 AI Mood Matcher
+
+* Suggests movies based on mood
+* Uses **Google Gemini AI API**
+* Generates movie suggestions dynamically
+
+---
+
+# 🧠 Key Design Decisions
+
+### Next.js App Router
+
+The project uses **Next.js App Router** to enable modern routing and server components.
+
+### Server + Client Architecture
+
+* **Server Components** handle API fetching
+* **Client Components** handle UI interactions
+
+This improves performance and SEO.
+
+### Context-Based Favorites
+
+A **React Context Provider** manages favorite movies globally across the application.
+
+### Optimized Search
+
+Search queries use **debouncing** to reduce unnecessary API calls.
+
+---
+
+# 📂 Project Structure
+
+```text
+cine-stream-next/
+│
+├── api/                     # API utilities
+│   ├── ai.js                # Gemini AI integration
+│   └── tmdb.js              # TMDB API requests
+│
+├── app/                     # Next.js App Router
+│   ├── favorites/
+│   │   └── page.jsx         # Favorites page
+│   ├── layout.tsx           # Root layout
+│   ├── page.jsx             # Homepage (Server Component)
+│   └── globals.css          # Global styles
+│
+├── components/              # Reusable UI components
+│   ├── Hero.jsx
+│   ├── Loader.jsx
+│   ├── MovieCard.jsx
+│   ├── MovieFeed.jsx
+│   ├── MovieGrid.jsx
+│   ├── Navbar.jsx
+│   └── SearchBar.jsx
+│
+├── context/
+│   └── FavoritesContext.jsx # Global state management
+│
+├── hooks/
+│   ├── useDebounce.js
+│   ├── useFavorites.js
+│   └── useInfiniteScroll.js
+│
+├── public/                  # Static assets
+│
+├── utils/
+│
+├── README.md
+└── prompts.md               # AI prompt history
+```
+
+---
+
+# 🛠️ Technologies Used
+
+### Frontend
+
+* **Next.js 15**
+* **React**
+* **Tailwind CSS**
+
+### APIs
+
+* **TMDB API** – Movie data
+* **Google Gemini API** – AI mood suggestions
+
+### Development Tools
+
+* Git & GitHub
+* VS Code
+* Node.js
+
+---
+
+# 🧪 How to Run the Project
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone <your-repo-url>
+cd cine-stream-next
+```
+
+---
+
+### 2️⃣ Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+### 3️⃣ Configure Environment Variables
+
+Create a `.env.local` file:
+
+```
+NEXT_PUBLIC_TMDB_API_KEY=your_tmdb_api_key
+NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
+```
+
+---
+
+### 4️⃣ Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+# 🤖 AI Assistance Disclaimer
 
-To learn more about Next.js, take a look at the following resources:
+AI tools were used **for learning and debugging guidance**, including:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* Migrating React apps to Next.js
+* Understanding Server vs Client Components
+* Debugging hydration errors and SSR issues
+* Improving project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All code was **implemented, tested, and adapted manually**.
 
-## Deploy on Vercel
+Detailed prompts are documented in **`prompts.md`**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# 👨💻 Author
+
+**Krishna Kumar**
+B.Tech CSE – JIMS Greater Noida
+Frontend Developer Intern – **Prodesk IT**
+
+---
